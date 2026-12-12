@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,11 +78,15 @@
 
 #findit-intro .people-orbit {
   position: absolute;
-  width: min(90vw, 650px);
+  width: min(94vw, 650px);
   aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
   border: 1px solid rgba(255, 155, 50, .35);
   border-radius: 50%;
-  animation: finditPeopleSpin 65s linear infinite;
+  animation: finditPeopleSpin 45s linear infinite;
+  z-index: 4;
 }
 
 #findit-intro .people-orbit::before,
@@ -97,17 +102,18 @@
   inset: 25px;
 }
 
+/* Each figure is placed beyond the outer edge of the fire ring. */
 #findit-intro .orbit-person {
   position: absolute;
   width: 15px;
-  height: 37px;
+  height: 39px;
   left: 50%;
   top: 50%;
-  margin: -18px 0 0 -7px;
-  transform: rotate(var(--angle)) translateY(-min(45vw, 320px));
+  margin: -19px 0 0 -7px;
+  transform: rotate(var(--angle)) translateY(-min(44vw, 300px));
   transform-origin: center;
-  opacity: .9;
-  filter: drop-shadow(0 0 5px #ff9b45);
+  opacity: .95;
+  filter: drop-shadow(0 0 7px #ff9b45);
 }
 
 #findit-intro .orbit-person::before {
@@ -119,6 +125,7 @@
   border-radius: 50%;
   left: 3px;
   top: 0;
+  box-shadow: 0 0 7px #ffb46b;
 }
 
 #findit-intro .orbit-person::after {
@@ -134,7 +141,7 @@
 }
 
 #findit-intro .orbit-person.child {
-  transform: scale(.72) rotate(var(--angle)) translateY(-min(45vw, 320px));
+  transform: scale(.72) rotate(var(--angle)) translateY(-min(44vw, 300px));
 }
 
 #findit-intro .network-lines {
@@ -235,7 +242,7 @@
 }
 
 @keyframes finditPeopleSpin {
-  to { transform: rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 @keyframes finditFirePulse {
@@ -263,13 +270,6 @@
     width: 94vw;
   }
 
-  #findit-intro .orbit-person {
-    transform: rotate(var(--angle)) translateY(-42vw);
-  }
-
-  #findit-intro .orbit-person.child {
-    transform: scale(.72) rotate(var(--angle)) translateY(-42vw);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1182,6 +1182,5 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 </body>
-</html>
-
+                                 </html>
                                  
