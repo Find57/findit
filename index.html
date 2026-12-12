@@ -93,6 +93,54 @@ footer {
 </div>
   
 
+<h2>Post Your Listing</h2>
+
+<div class="card">
+  <form id="listingForm">
+    <label>Listing Title</label>
+    <input id="listingTitle" type="text"
+      placeholder="Enter title" required>
+
+    <br><br>
+
+    <label>Choose Category</label>
+    <select id="listingCategory" required
+      style="width:100%;padding:13px;border-radius:8px;">
+      <option value="">Select category</option>
+      <option>Businesses</option>
+      <option>Jobs</option>
+      <option>Properties</option>
+      <option>Products</option>
+      <option>Services</option>
+      <option>Places</option>
+    </select>
+
+    <br><br>
+
+    <label>Description</label>
+    <textarea id="listingDescription"
+      placeholder="Describe your listing"
+      required
+      style="width:100%;height:100px;padding:12px;border-radius:8px;">
+    </textarea>
+
+    <br><br>
+
+    <label>Contact Number</label>
+    <input id="listingContact" type="tel"
+      placeholder="Enter contact number" required>
+
+    <br><br>
+
+    <button type="submit">Submit Listing</button>
+  </form>
+</div>
+
+<h2>Latest Listings</h2>
+<div id="latestListings">
+  <p>No listings yet. Be the first to post!</p>
+</div>
+  
 <h2>Discover FIND IT</h2>
 <div id="results">
 <div class="card">🔎 <b>Find anything</b><p>Search for what you need.</p></div>
@@ -122,6 +170,66 @@ function searchItems() {
   document.getElementById("search").value = category;
   searchItems();
   }
+  
+document.getElementById("listingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const title = document.getElementById("listingTitle").value.trim();
+  const category = document.getElementById("listingCategory").value;
+  const description = document.getElementById("listingDescription").value.trim();
+  const contact = document.getElementById("listingContact").value.trim();
+
+  if (!title || !category || !description || !contact) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  const listing = { title, category, description, contact };
+
+  const listings = JSON.parse(localStorage.getItem("finditListings") || "[]");
+  listings.push(listing);
+  localStorage.setItem("finditListings", JSON.stringify(listings));
+
+  displayListings();
+
+  document.getElementById("listingForm").reset();
+  alert("Your listing has been saved on this device!");
+});
+
+function displayListings() {
+  const listings = JSON.parse(localStorage.getItem("finditListings") || "[]");
+  const container = document.getElementById("latestListings");
+
+  container.innerHTML = "";
+
+  if (listings.length === 0) {
+    container.textContent = "No listings yet.";
+    return;
+  }
+
+  listings.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title;
+
+    const category = document.createElement("p");
+    category.textContent = "Category: " + item.category;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const contact = document.createElement("p");
+    contact.textContent = "Contact: " + item.contact;
+
+    card.append(heading, category, description, contact);
+    container.appendChild(card);
+  });
+}
+
+displayListings();
+    
 </script>
 
 </body>
