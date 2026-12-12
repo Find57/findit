@@ -4,232 +4,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FIND IT</title>
+<title>FIND IT | A Voice for Humanity</title>
+<meta name="description" content="Help find missing people, lost animals and personal belongings. Every missing story deserves to be found.">
+
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f7fb;
-  color: #17233b;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#061226;
+  color:white;
 }
-header {
-  background: #101d36;
-  color: white;
-  padding: 25px 18px;
-  text-align: center;
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 6%;
+  background:#07152bea;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #163d68;
 }
-header h1 { font-size: 34px; margin: 5px; }
-header p { color: #b8c9e5; }
-main { padding: 22px 16px; max-width: 700px; margin: auto; }
-.search {
-  display: flex;
-  gap: 8px;
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span{color:#00c8ff}
+.tagline{font-size:11px;color:#a8c8e8;margin-top:4px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#00c8ff}
+.hero{
+  min-height:620px;
+  padding:100px 6% 55px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:
+    linear-gradient(90deg,#041126dd,#06152c99,#041126dd),
+    linear-gradient(0deg,#061226,#071d3d);
+  position:relative;
+  overflow:hidden;
 }
-input {
-  min-width: 0;
-  flex: 1;
-  padding: 14px;
-  border: 1px solid #ccd5e3;
-  border-radius: 8px;
-  font-size: 16px;
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at 50% 35%,#087bd555,transparent 45%),
+  radial-gradient(circle at 15% 60%,#008cff22,transparent 30%),
+  radial-gradient(circle at 85% 60%,#008cff22,transparent 30%);
+  pointer-events:none;
 }
-button {
-  background: #1677ff;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 18px;
-  font-size: 15px;
+.hero>*{position:relative}
+.eyebrow{
+  color:#55d7ff;
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:22px;
 }
-h2 { margin-top: 28px; }
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.hero h1{font-size:clamp(45px,9vw,85px);font-weight:900}
+.hero h1 span{color:#00c8ff}
+.hero h2{font-size:clamp(21px,4vw,34px);margin:15px 0;color:#fff}
+.hero p{color:#c2d5ed;max-width:650px;line-height:1.7;margin-bottom:30px}
+.search{
+  display:flex;
+  background:white;
+  border-radius:12px;
+  padding:7px;
+  width:min(650px,100%);
+  box-shadow:0 0 30px #008cff55;
 }
-.category {
-  background: white;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #dce4ef;
+.search input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:14px;
+  font-size:15px;
 }
-.card {
-  background: white;
-  padding: 17px;
-  margin: 12px 0;
-  border-radius: 10px;
-  border: 1px solid #e0e6ef;
+button,.primary{
+  background:#007dff;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:14px 22px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #68758b;
+button:hover,.primary:hover{background:#00aaff}
+.section{padding:65px 6%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;margin-bottom:12px}
+.section-title p{color:#a8bfd9;line-height:1.6}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.category{
+  background:linear-gradient(145deg,#102b4c,#081a32);
+  border:1px solid #1761a1;
+  padding:25px 18px;
+  border-radius:15px;
+  text-align:center;
+  transition:.25s;
+}
+.category:hover{transform:translateY(-5px);border-color:#00c8ff}
+.category .emoji{font-size:38px;margin-bottom:15px}
+.category h3{margin-bottom:10px}
+.category p{font-size:13px;color:#b6cce5;line-height:1.5}
+.category button{margin-top:18px;padding:10px 16px}
+.cases{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.case{
+  background:#0b203b;
+  border:1px solid #193e64;
+  border-radius:13px;
+  overflow:hidden;
+}
+.case-content{padding:20px}
+.case-content p{color:#b6cce5;font-size:14px;line-height:1.6;margin:10px 0}
+.case-label{
+  color:#50caff;
+  font-size:11px;
+  letter-spacing:1px;
+  font-weight:bold;
+}
+.demo-image{
+  height:165px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  background:linear-gradient(140deg,#103b66,#07172e);
+}
+.case-content button{padding:10px 15px;font-size:12px}
+.notice{
+  margin-top:20px;
+  color:#9db6d2;
+  font-size:12px;
+  text-align:center;
+}
+.how{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  text-align:center;
+}
+.how div{
+  padding:25px;
+  background:#0c2340;
+  border-radius:12px;
+}
+.how .emoji{font-size:35px;margin-bottom:15px}
+.how p{color:#b6cce5;font-size:13px;line-height:1.6;margin-top:10px}
+.cta{
+  text-align:center;
+  background:linear-gradient(120deg,#07346b,#0754a0);
+  padding:55px 20px;
+  border-radius:18px;
+}
+.cta p{color:#d1e6ff;margin:15px 0 25px}
+footer{
+  padding:40px 6%;
+  text-align:center;
+  background:#030b19;
+  color:#8ca6c4;
+  font-size:13px;
+  line-height:2;
+}
+footer strong{color:#00c8ff}
+footer a{color:#a9c9e9;margin:0 8px}
+@media(max-width:750px){
+  header{flex-wrap:wrap;gap:15px}
+  nav{width:100%;gap:15px;overflow-x:auto}
+  nav a{white-space:nowrap;font-size:12px}
+  .hero{min-height:520px;padding:75px 6% 45px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .cases{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>FIND IT</h1>
-<p>Search. Discover. Find Everything.</p>
+  <div>
+    <div class="logo">FIND <span>IT</span></div>
+    <div class="tagline">A VOICE FOR HUMANITY</div>
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#categories">Explore</a>
+    <a href="#cases">Recent Cases</a>
+    <a href="#report">Report a Case</a>
+  </nav>
 </header>
 
-<main>
-<div class="search">
-<input id="search" placeholder="What are you looking for?">
-<button onclick="searchItems()">Search</button>
-</div>
+<section class="hero">
+  <div class="eyebrow">TOGETHER, WE CAN MAKE A DIFFERENCE</div>
+  <h1>FIND <span>IT</span></h1>
+  <h2>Every Missing Story<br>Deserves to Be Found.</h2>
+  <p>
+    Someone is missing. Someone has lost something precious.
+    Somewhere, a family is waiting for answers.
+    Let's bring hope to those who need it.
+  </p>
 
-<h2>Explore Categories</h2>
+  <div class="search">
+    <input id="searchInput" type="search"
+    placeholder="Search people, animals or lost belongings...">
+    <button onclick="searchCases()">Search</button>
+  </div>
+</section>
 
-<div class="categories">
-<div class="category" onclick="selectCategory('Businesses')">🏢 Businesses</div>
-<div class="category" onclick="selectCategory('Jobs')">💼 Jobs</div>
-<div class="category" onclick="selectCategory('Properties')">🏠 Properties</div>
-<div class="category" onclick="selectCategory('Products')">🛍️ Products</div>
-<div class="category" onclick="selectCategory('Services')">🔧 Services</div>
-<div class="category" onclick="selectCategory('Places')">📍 Places</div>
-</div>
-  
+<section class="section" id="categories">
+  <div class="section-title">
+    <h2>How Can We Help?</h2>
+    <p>Every case matters. Every person deserves to be heard.</p>
+  </div>
 
-<h2>Post Your Listing</h2>
+  <div class="categories">
+    <div class="category">
+      <div class="emoji">🧑‍🤝‍🧑</div>
+      <h3>Missing People</h3>
+      <p>Help families find their missing loved ones.</p>
+      <button onclick="filterCases('people')">Explore Cases</button>
+    </div>
 
-<div class="card">
-  <form id="listingForm">
-    <label>Listing Title</label>
-    <input id="listingTitle" type="text"
-      placeholder="Enter title" required>
+    <div class="category">
+      <div class="emoji">🐕</div>
+      <h3>Missing Animals</h3>
+      <p>Help lost pets return to their families.</p>
+      <button onclick="filterCases('animals')">Explore Cases</button>
+    </div>
 
-    <br><br>
+    <div class="category">
+      <div class="emoji">🔎</div>
+      <h3>Lost & Found</h3>
+      <p>Find lost belongings, documents and memories.</p>
+      <button onclick="filterCases('belongings')">Explore Cases</button>
+    </div>
 
-    <label>Choose Category</label>
-    <select id="listingCategory" required
-      style="width:100%;padding:13px;border-radius:8px;">
-      <option value="">Select category</option>
-      <option>Businesses</option>
-      <option>Jobs</option>
-      <option>Properties</option>
-      <option>Products</option>
-      <option>Services</option>
-      <option>Places</option>
-    </select>
+    <div class="category">
+      <div class="emoji">⚖️</div>
+      <h3>Public Accountability</h3>
+      <p>Bring attention to public-interest concerns.</p>
+      <button onclick="filterCases('public')">Explore Cases</button>
+    </div>
+  </div>
+</section>
 
-    <br><br>
+<section class="section" id="cases">
+  <div class="section-title">
+    <h2>Stories That Need Attention</h2>
+    <p>Every search begins with someone who cares.</p>
+  </div>
 
-    <label>Description</label>
-    <textarea id="listingDescription"
-      placeholder="Describe your listing"
-      required
-      style="width:100%;height:100px;padding:12px;border-radius:8px;">
-    </textarea>
+  <div class="cases" id="caseList">
 
-    <br><br>
+    <div class="case" data-category="people">
+      <div class="demo-image">👨‍👩‍👧</div>
+      <div class="case-content">
+        <div class="case-label">MISSING PEOPLE · SAMPLE</div>
+        <h3>A Missing Family Member</h3>
+        <p>A demonstration of how families could publish a missing-person report.</p>
+        <button onclick="demoMessage()">View Example</button>
+      </div>
+    </div>
 
-    <label>Contact Number</label>
-    <input id="listingContact" type="tel"
-      placeholder="Enter contact number" required>
+    <div class="case" data-category="animals">
+      <div class="demo-image">🐕</div>
+      <div class="case-content">
+        <div class="case-label">MISSING ANIMALS · SAMPLE</div>
+        <h3>A Lost Pet</h3>
+        <p>A demonstration of how owners could ask the community for help.</p>
+        <button onclick="demoMessage()">View Example</button>
+      </div>
+    </div>
 
-    <br><br>
+    <div class="case" data-category="belongings">
+      <div class="demo-image">📱</div>
+      <div class="case-content">
+        <div class="case-label">LOST & FOUND · SAMPLE</div>
+        <h3>A Lost Personal Item</h3>
+        <p>A demonstration of a lost belongings report.</p>
+        <button onclick="demoMessage()">View Example</button>
+      </div>
+    </div>
 
-    <button type="submit">Submit Listing</button>
-  </form>
-</div>
+    <div class="case" data-category="public">
+      <div class="demo-image">⚖️</div>
+      <div class="case-content">
+        <div class="case-label">PUBLIC ACCOUNTABILITY · SAMPLE</div>
+        <h3>A Public Interest Concern</h3>
+        <p>A demonstration of a responsibly documented public-interest report.</p>
+        <button onclick="demoMessage()">View Example</button>
+      </div>
+    </div>
 
-<h2>Latest Listings</h2>
-<div id="latestListings">
-  <p>No listings yet. Be the first to post!</p>
-</div>
-  
-<h2>Discover FIND IT</h2>
-<div id="results">
-<div class="card">🔎 <b>Find anything</b><p>Search for what you need.</p></div>
-<div class="card">🌍 <b>Explore the world</b><p>Discover businesses, services and opportunities.</p></div>
-<div class="card">🚀 <b>Coming soon</b><p>More features are on the way.</p></div>
-</div>
-</main>
+  </div>
+  <p class="notice">These are fictional demonstration cases, not actual reports.</p>
+</section>
 
-<footer>© 2026 FIND IT. All rights reserved.</footer>
+<section class="section">
+  <div class="section-title">
+    <h2>How FIND IT Works</h2>
+    <p>One community. One purpose. Helping people find what matters.</p>
+  </div>
+
+  <div class="how">
+    <div>
+      <div class="emoji">📝</div>
+      <h3>1. Report</h3>
+      <p>Submit information about a missing person, animal or lost item.</p>
+    </div>
+    <div>
+      <div class="emoji">🔐</div>
+      <h3>2. Verify</h3>
+      <p>Reports are reviewed to protect people and prevent misuse.</p>
+    </div>
+    <div>
+      <div class="emoji">❤️</div>
+      <h3>3. Help</h3>
+      <p>Share verified information and help reunite people with what matters.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="report">
+  <div class="cta">
+    <h2>Someone Is Waiting.</h2>
+    <p>Your information could make a difference in someone's life.</p>
+    <a class="primary" href="mailto:contact@findit.org">
+      Contact FIND IT
+    </a>
+  </div>
+</section>
+
+<footer>
+  <h2><strong>FIND IT</strong></h2>
+  <p>A Voice for Humanity</p>
+  <p>Every Missing Story Deserves to Be Found.</p>
+  <p>
+    <a href="#categories">Explore</a>
+    <a href="#cases">Cases</a>
+    <a href="#report">Contact</a>
+  </p>
+  <p>© 2026 FIND IT. All rights reserved.</p>
+</footer>
 
 <script>
-function searchItems() {
-  const query = document.getElementById("search").value.trim();
-  const results = document.getElementById("results");
-
-  if (!query) {
-    results.innerHTML = "<div class='card'>Please enter something to search.</div>";
-    return;
-  }
-
-  results.innerHTML =
-    "<div class='card'>You searched for: <b>" +
-    query.replace(/[&<>"']/g, "") +
-    "</b><p>Search results feature coming soon!</p></div>";
-}
-  function selectCategory(category) {
-  document.getElementById("search").value = category;
-  searchItems();
-  }
-  
-document.getElementById("listingForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const title = document.getElementById("listingTitle").value.trim();
-  const category = document.getElementById("listingCategory").value;
-  const description = document.getElementById("listingDescription").value.trim();
-  const contact = document.getElementById("listingContact").value.trim();
-
-  if (!title || !category || !description || !contact) {
-    alert("Please complete all fields.");
-    return;
-  }
-
-  const listing = { title, category, description, contact };
-
-  const listings = JSON.parse(localStorage.getItem("finditListings") || "[]");
-  listings.push(listing);
-  localStorage.setItem("finditListings", JSON.stringify(listings));
-
-  displayListings();
-
-  document.getElementById("listingForm").reset();
-  alert("Your listing has been saved on this device!");
-});
-
-function displayListings() {
-  const listings = JSON.parse(localStorage.getItem("finditListings") || "[]");
-  const container = document.getElementById("latestListings");
-
-  container.innerHTML = "";
-
-  if (listings.length === 0) {
-    container.textContent = "No listings yet.";
-    return;
-  }
-
-  listings.forEach(function(item) {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = item.title;
-
-    const category = document.createElement("p");
-    category.textContent = "Category: " + item.category;
-
-    const description = document.createElement("p");
-    description.textContent = item.description;
-
-    const contact = document.createElement("p");
-    contact.textContent = "Contact: " + item.contact;
-
-    card.append(heading, category, description, contact);
-    container.appendChild(card);
+function filterCases(category){
+  const cases=document.querySelectorAll('.case');
+  document.getElementById('searchInput').value='';
+  cases.forEach(item=>{
+    item.style.display=
+      item.dataset.category===category?'block':'none';
   });
+  document.getElementById('cases').scrollIntoView({behavior:'smooth'});
 }
 
-displayListings();
-    
+function searchCases(){
+  const query=document.getElementById('searchInput')
+    .value.toLowerCase().trim();
+  document.querySelectorAll('.case').forEach(item=>{
+    item.style.display=
+      item.innerText.toLowerCase().includes(query)?'block':'none';
+  });
+  document.getElementById('cases').scrollIntoView({behavior:'smooth'});
+}
+
+function demoMessage(){
+  alert('This is a fictional demonstration case. Real case details will be available after the reporting and verification system is built.');
+}
 </script>
 
 </body>
