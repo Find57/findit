@@ -82,14 +82,16 @@ footer {
 </div>
 
 <h2>Explore Categories</h2>
+
 <div class="categories">
-<div class="category">🏢 Businesses</div>
-<div class="category">💼 Jobs</div>
-<div class="category">🏠 Properties</div>
-<div class="category">🛍️ Products</div>
-<div class="category">🔧 Services</div>
-<div class="category">📍 Places</div>
+<div class="category" onclick="selectCategory('Businesses')">🏢 Businesses</div>
+<div class="category" onclick="selectCategory('Jobs')">💼 Jobs</div>
+<div class="category" onclick="selectCategory('Properties')">🏠 Properties</div>
+<div class="category" onclick="selectCategory('Products')">🛍️ Products</div>
+<div class="category" onclick="selectCategory('Services')">🔧 Services</div>
+<div class="category" onclick="selectCategory('Places')">📍 Places</div>
 </div>
+  
 
 <h2>Discover FIND IT</h2>
 <div id="results">
@@ -116,6 +118,10 @@ function searchItems() {
     query.replace(/[&<>"']/g, "") +
     "</b><p>Search results feature coming soon!</p></div>";
 }
+  function selectCategory(category) {
+  document.getElementById("search").value = category;
+  searchItems();
+  }
 </script>
 
 </body>
