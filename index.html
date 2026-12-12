@@ -9,6 +9,276 @@
 
 <meta name="description" content="A global humanitarian platform connecting people, helping find missing loved ones, lost animals and belongings, and raising awareness of human rights concerns.">
 
+/* ===== FIND IT CINEMATIC OPENING ===== */
+
+#findit-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(ellipse at center, #21100a 0%, #080605 48%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#findit-intro .intro-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#findit-intro .fire-ring {
+  position: absolute;
+  width: min(76vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 13px solid transparent;
+  background:
+    linear-gradient(#080605, #080605) padding-box,
+    conic-gradient(
+      from 0deg,
+      #ff3c00, #ffb000, #ff4a00,
+      #8b1600, #ff8a00, #ff2600,
+      #ffb000, #ff3c00
+    ) border-box;
+  box-shadow:
+    0 0 15px #ff5a00,
+    0 0 35px #ff3c00,
+    0 0 75px rgba(255, 75, 0, .65),
+    inset 0 0 25px rgba(255, 80, 0, .4);
+  animation: finditRingSpin 22s linear infinite;
+}
+
+#findit-intro .fire-ring::before,
+#findit-intro .fire-ring::after {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 100, 0, .5);
+  filter: blur(4px);
+  animation: finditFirePulse 2s ease-in-out infinite alternate;
+}
+
+#findit-intro .fire-ring::after {
+  inset: -34px;
+  border-width: 1px;
+  border-color: rgba(255, 180, 40, .55);
+  animation-delay: .7s;
+}
+
+#findit-intro .people-orbit {
+  position: absolute;
+  width: min(90vw, 650px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 155, 50, .35);
+  border-radius: 50%;
+  animation: finditPeopleSpin 65s linear infinite;
+}
+
+#findit-intro .people-orbit::before,
+#findit-intro .people-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 115, 20, .2);
+  border-radius: 50%;
+}
+
+#findit-intro .people-orbit::after {
+  inset: 25px;
+}
+
+#findit-intro .orbit-person {
+  position: absolute;
+  width: 15px;
+  height: 37px;
+  left: 50%;
+  top: 50%;
+  margin: -18px 0 0 -7px;
+  transform: rotate(var(--angle)) translateY(calc(min(45vw, 320px) * -1));
+  transform-origin: center;
+  opacity: .9;
+  filter: drop-shadow(0 0 5px #ff9b45);
+}
+
+#findit-intro .orbit-person::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #f1c99b;
+  border-radius: 50%;
+  left: 3px;
+  top: 0;
+}
+
+#findit-intro .orbit-person::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 25px;
+  top: 11px;
+  left: 1px;
+  background: linear-gradient(#c49b72, #35251d);
+  border-radius: 7px 7px 3px 3px;
+  box-shadow: -4px 20px 0 -3px #b28b68, 4px 20px 0 -3px #b28b68;
+}
+
+#findit-intro .orbit-person.child {
+  transform: scale(.72) rotate(var(--angle)) translateY(calc(min(45vw, 320px) * -1));
+}
+
+#findit-intro .network-lines {
+  position: absolute;
+  width: min(90vw, 650px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 170, 70, .28);
+  animation: finditPeopleSpin 90s linear infinite reverse;
+}
+
+#findit-intro .network-lines::before,
+#findit-intro .network-lines::after {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 1px solid rgba(255, 120, 30, .2);
+  border-radius: 50%;
+  transform: rotate(35deg) scaleX(1.5);
+}
+
+#findit-intro .network-lines::after {
+  transform: rotate(-35deg) scaleX(1.5);
+}
+
+#findit-intro .intro-centre {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 20px;
+  animation: finditReveal 2s ease-out both;
+  animation-delay: 1.5s;
+}
+
+#findit-intro .intro-centre h1 {
+  margin: 0;
+  font-size: clamp(42px, 9vw, 76px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow: 0 0 18px rgba(255, 120, 20, .6);
+}
+
+#findit-intro .intro-centre h1 span {
+  color: #ff7900;
+}
+
+#findit-intro .intro-tagline {
+  margin-top: 12px;
+  font-size: clamp(11px, 2.5vw, 17px);
+  letter-spacing: 4px;
+  color: #eee0d2;
+}
+
+#findit-intro .intro-message {
+  margin-top: 22px;
+  font-size: clamp(13px, 3vw, 19px);
+  color: #f4d7bd;
+  font-style: italic;
+}
+
+#findit-intro .intro-light {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #fff4ad;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 5px #ffb52e, 0 0 35px 12px #ff6500;
+  top: 18%;
+  right: 17%;
+  animation: finditFirePulse 1.5s infinite alternate;
+}
+
+#findit-intro .enter-button {
+  margin-top: 28px;
+  padding: 14px 30px;
+  border: 1px solid #ff8a28;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #d84300, #ff8a00);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(255, 90, 0, .5);
+}
+
+#findit-intro .enter-button:active {
+  transform: scale(.96);
+}
+
+#findit-intro.hide-intro {
+  animation: finditExit 1s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes finditRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes finditPeopleSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes finditFirePulse {
+  from { opacity: .45; filter: blur(3px); }
+  to { opacity: 1; filter: blur(7px); }
+}
+
+@keyframes finditReveal {
+  from { opacity: 0; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes finditExit {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 600px) {
+  #findit-intro .fire-ring {
+    width: 72vw;
+    border-width: 9px;
+  }
+
+  #findit-intro .people-orbit,
+  #findit-intro .network-lines {
+    width: 94vw;
+  }
+
+  #findit-intro .orbit-person {
+    transform: rotate(var(--angle)) translateY(-42vw);
+  }
+
+  #findit-intro .orbit-person.child {
+    transform: scale(.72) rotate(var(--angle)) translateY(-42vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #findit-intro .fire-ring,
+  #findit-intro .people-orbit,
+  #findit-intro .network-lines {
+    animation-duration: 120s;
+  }
+}
+  
 <style>
 * {
   margin: 0;
