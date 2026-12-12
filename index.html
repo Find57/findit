@@ -4,190 +4,420 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>FIND IT | A Voice for Humanity</title>
-<meta name="description" content="Help find missing people, lost animals and personal belongings. Every missing story deserves to be found.">
+
+<meta name="description" content="A global humanitarian platform connecting people, helping find missing loved ones, lost animals and belongings, and raising awareness of human rights concerns.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:Arial,sans-serif;
-  background:#061226;
-  color:white;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:20px 6%;
-  background:#07152bea;
-  position:sticky;
-  top:0;
-  z-index:10;
-  border-bottom:1px solid #163d68;
+
+html {
+  scroll-behavior: smooth;
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.logo span{color:#00c8ff}
-.tagline{font-size:11px;color:#a8c8e8;margin-top:4px}
-nav{display:flex;gap:22px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:#00c8ff}
-.hero{
-  min-height:620px;
-  padding:100px 6% 55px;
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
+
+body {
+  font-family: Arial, sans-serif;
+  background: #061226;
+  color: white;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+header {
+  background: #07152b;
+  border-bottom: 1px solid #163d68;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #00c8ff;
+}
+
+.tagline {
+  font-size: 11px;
+  color: #a8c8e8;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 17px;
+  overflow-x: auto;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #dcecff;
+}
+
+nav a:hover {
+  color: #00c8ff;
+}
+
+.hero {
+  min-height: 530px;
+  padding: 85px 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   background:
-    linear-gradient(90deg,#041126dd,#06152c99,#041126dd),
-    linear-gradient(0deg,#061226,#071d3d);
-  position:relative;
-  overflow:hidden;
+    radial-gradient(circle at 50% 40%, #07558b 0%, transparent 48%),
+    linear-gradient(120deg, #041126, #0a2544, #041126);
 }
-.hero:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-  radial-gradient(circle at 50% 35%,#087bd555,transparent 45%),
-  radial-gradient(circle at 15% 60%,#008cff22,transparent 30%),
-  radial-gradient(circle at 85% 60%,#008cff22,transparent 30%);
-  pointer-events:none;
+
+.eyebrow {
+  color: #55d7ff;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 20px;
 }
-.hero>*{position:relative}
-.eyebrow{
-  color:#55d7ff;
-  letter-spacing:4px;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:22px;
+
+.hero h1 {
+  font-size: clamp(55px, 10vw, 90px);
+  font-weight: 900;
+  letter-spacing: 4px;
 }
-.hero h1{font-size:clamp(45px,9vw,85px);font-weight:900}
-.hero h1 span{color:#00c8ff}
-.hero h2{font-size:clamp(21px,4vw,34px);margin:15px 0;color:#fff}
-.hero p{color:#c2d5ed;max-width:650px;line-height:1.7;margin-bottom:30px}
-.search{
-  display:flex;
-  background:white;
-  border-radius:12px;
-  padding:7px;
-  width:min(650px,100%);
-  box-shadow:0 0 30px #008cff55;
+
+.hero h1 span {
+  color: #00c8ff;
 }
-.search input{
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  padding:14px;
-  font-size:15px;
+
+.hero h2 {
+  font-size: clamp(21px, 4vw, 34px);
+  margin: 12px 0;
 }
-button,.primary{
-  background:#007dff;
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:14px 22px;
-  font-weight:bold;
-  cursor:pointer;
-  text-decoration:none;
+
+.hero p {
+  max-width: 650px;
+  color: #c2d5ed;
+  margin: 15px auto 25px;
 }
-button:hover,.primary:hover{background:#00aaff}
-.section{padding:65px 6%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:30px;margin-bottom:12px}
-.section-title p{color:#a8bfd9;line-height:1.6}
-.categories{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
+
+.primary {
+  display: inline-block;
+  background: #007dff;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
 }
-.category{
-  background:linear-gradient(145deg,#102b4c,#081a32);
-  border:1px solid #1761a1;
-  padding:25px 18px;
-  border-radius:15px;
-  text-align:center;
-  transition:.25s;
+
+.primary:hover {
+  background: #00aaff;
 }
-.category:hover{transform:translateY(-5px);border-color:#00c8ff}
-.category .emoji{font-size:38px;margin-bottom:15px}
-.category h3{margin-bottom:10px}
-.category p{font-size:13px;color:#b6cce5;line-height:1.5}
-.category button{margin-top:18px;padding:10px 16px}
-.cases{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+
+.section {
+  padding: 65px 6%;
+  scroll-margin-top: 90px;
 }
-.case{
-  background:#0b203b;
-  border:1px solid #193e64;
-  border-radius:13px;
-  overflow:hidden;
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
 }
-.case-content{padding:20px}
-.case-content p{color:#b6cce5;font-size:14px;line-height:1.6;margin:10px 0}
-.case-label{
-  color:#50caff;
-  font-size:11px;
-  letter-spacing:1px;
-  font-weight:bold;
+
+.section-title h2 {
+  font-size: 29px;
+  margin-bottom: 10px;
 }
-.demo-image{
-  height:165px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:65px;
-  background:linear-gradient(140deg,#103b66,#07172e);
+
+.section-title p {
+  color: #a8bfd9;
 }
-.case-content button{padding:10px 15px;font-size:12px}
-.notice{
-  margin-top:20px;
-  color:#9db6d2;
-  font-size:12px;
-  text-align:center;
+
+.search {
+  display: flex;
+  width: min(650px, 100%);
+  background: white;
+  padding: 6px;
+  border-radius: 10px;
+  gap: 5px;
 }
-.how{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  text-align:center;
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 12px;
+  color: #111;
+  font-size: 15px;
 }
-.how div{
-  padding:25px;
-  background:#0c2340;
-  border-radius:12px;
+
+button {
+  background: #007dff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 19px;
+  font-weight: bold;
+  cursor: pointer;
 }
-.how .emoji{font-size:35px;margin-bottom:15px}
-.how p{color:#b6cce5;font-size:13px;line-height:1.6;margin-top:10px}
-.cta{
-  text-align:center;
-  background:linear-gradient(120deg,#07346b,#0754a0);
-  padding:55px 20px;
-  border-radius:18px;
+
+button:hover {
+  background: #00aaff;
 }
-.cta p{color:#d1e6ff;margin:15px 0 25px}
-footer{
-  padding:40px 6%;
-  text-align:center;
-  background:#030b19;
-  color:#8ca6c4;
-  font-size:13px;
-  line-height:2;
+
+.categories,
+.cases,
+.how {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
-footer strong{color:#00c8ff}
-footer a{color:#a9c9e9;margin:0 8px}
-@media(max-width:750px){
-  header{flex-wrap:wrap;gap:15px}
-  nav{width:100%;gap:15px;overflow-x:auto}
-  nav a{white-space:nowrap;font-size:12px}
-  .hero{min-height:520px;padding:75px 6% 45px}
-  .categories{grid-template-columns:repeat(2,1fr)}
-  .cases{grid-template-columns:1fr}
-  .how{grid-template-columns:1fr}
+
+.category,
+.case,
+.how-card {
+  background: linear-gradient(145deg, #102b4c, #081a32);
+  border: 1px solid #19466f;
+  padding: 23px;
+  border-radius: 13px;
+}
+
+.category {
+  text-align: center;
+}
+
+.emoji {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.category h3,
+.case h3,
+.how-card h3 {
+  margin-bottom: 10px;
+}
+
+.category p,
+.case p,
+.how-card p {
+  color: #b6cce5;
+  font-size: 14px;
+}
+
+.category button,
+.case button {
+  margin-top: 15px;
+}
+
+.cases {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.case {
+  padding: 0;
+  overflow: hidden;
+}
+
+.demo-image {
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  background: linear-gradient(140deg, #103b66, #07172e);
+}
+
+.case-content {
+  padding: 20px;
+}
+
+.case-label {
+  font-size: 11px;
+  color: #50caff;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.notice {
+  text-align: center;
+  color: #9db6d2;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.how {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.how-card {
+  text-align: center;
+}
+
+.network {
+  background: linear-gradient(135deg, #082448, #061226);
+  border: 1px solid #1761a1;
+  border-radius: 16px;
+  text-align: center;
+  padding: 45px 22px;
+}
+
+.network p {
+  color: #c2d5ed;
+  max-width: 650px;
+  margin: 15px auto 25px;
+}
+
+.report-box {
+  max-width: 750px;
+  margin: auto;
+  padding: 28px;
+  background: #0b203b;
+  border: 1px solid #19466f;
+  border-radius: 15px;
+}
+
+.report-box label {
+  display: block;
+  color: #55c8ff;
+  font-weight: bold;
+  margin: 16px 0 7px;
+}
+
+.report-box input,
+.report-box select,
+.report-box textarea {
+  width: 100%;
+  padding: 13px;
+  background: #061226;
+  border: 1px solid #354b63;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+}
+
+.report-box input:focus,
+.report-box select:focus,
+.report-box textarea:focus {
+  outline: 1px solid #00c8ff;
+}
+
+.report-box input[type="file"] {
+  padding: 10px;
+}
+
+.report-box textarea {
+  resize: vertical;
+}
+
+.report-box button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+}
+
+#filePreview {
+  margin-top: 12px;
+  padding: 15px;
+  background: #061226;
+  border: 1px solid #354b63;
+  border-radius: 8px;
+  color: #b6cce5;
+  overflow-wrap: anywhere;
+}
+
+#filePreview img {
+  max-width: 100%;
+  max-height: 350px;
+  border-radius: 8px;
+}
+
+#filePreview iframe {
+  width: 100%;
+  height: 350px;
+  border: none;
+}
+
+.privacy-note {
+  color: #9db6d2;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+footer {
+  background: #030b19;
+  padding: 40px 6%;
+  text-align: center;
+  color: #8ca6c4;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #00c8ff;
+}
+
+footer a {
+  margin: 0 8px;
+  text-decoration: none;
+}
+
+@media(max-width: 750px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cases,
+  .how {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .report-box {
+    padding: 18px;
+  }
+}
+
+@media(max-width: 380px) {
+  .categories {
+    grid-template-columns: 1fr;
+  }
+
+  .search button {
+    padding: 10px;
+  }
 }
 </style>
 </head>
@@ -199,18 +429,24 @@ footer a{color:#a9c9e9;margin:0 8px}
     <div class="logo">FIND <span>IT</span></div>
     <div class="tagline">A VOICE FOR HUMANITY</div>
   </div>
+
   <nav>
-    <a href="#">Home</a>
+    <a href="#home">Home</a>
     <a href="#categories">Explore</a>
-    <a href="#cases">Recent Cases</a>
-    <a href="#report">Report a Case</a>
+    <a href="#cases">Stories</a>
+    <a href="#network">Human Rights</a>
+    <a href="#community">Community</a>
+    <a href="#report">Report</a>
   </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="home">
   <div class="eyebrow">TOGETHER, WE CAN MAKE A DIFFERENCE</div>
+
   <h1>FIND <span>IT</span></h1>
+
   <h2>Every Missing Story<br>Deserves to Be Found.</h2>
+
   <p>
     Someone is missing. Someone has lost something precious.
     Somewhere, a family is waiting for answers.
@@ -218,9 +454,12 @@ footer a{color:#a9c9e9;margin:0 8px}
   </p>
 
   <div class="search">
-    <input id="searchInput" type="search"
-    placeholder="Search people, animals or lost belongings...">
-    <button onclick="searchCases()">Search</button>
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search people, animals or belongings..."
+    >
+    <button type="button" onclick="searchCases()">Search</button>
   </div>
 </section>
 
@@ -231,33 +470,35 @@ footer a{color:#a9c9e9;margin:0 8px}
   </div>
 
   <div class="categories">
+
     <div class="category">
       <div class="emoji">🧑‍🤝‍🧑</div>
       <h3>Missing People</h3>
       <p>Help families find their missing loved ones.</p>
-      <button onclick="filterCases('people')">Explore Cases</button>
+      <button onclick="goToReport('Missing Person')">Report</button>
     </div>
 
     <div class="category">
       <div class="emoji">🐕</div>
       <h3>Missing Animals</h3>
-      <p>Help lost pets return to their families.</p>
-      <button onclick="filterCases('animals')">Explore Cases</button>
+      <p>Help lost animals return to their families.</p>
+      <button onclick="goToReport('Missing Animal')">Report</button>
     </div>
 
     <div class="category">
       <div class="emoji">🔎</div>
       <h3>Lost & Found</h3>
       <p>Find lost belongings, documents and memories.</p>
-      <button onclick="filterCases('belongings')">Explore Cases</button>
+      <button onclick="goToReport('Lost Item')">Report</button>
     </div>
 
     <div class="category">
       <div class="emoji">⚖️</div>
-      <h3>Public Accountability</h3>
-      <p>Bring attention to public-interest concerns.</p>
-      <button onclick="filterCases('public')">Explore Cases</button>
+      <h3>Human Rights</h3>
+      <p>Raise awareness about human rights concerns.</p>
+      <button onclick="goToReport('Human Rights Concern')">Report</button>
     </div>
+
   </div>
 </section>
 
@@ -274,8 +515,7 @@ footer a{color:#a9c9e9;margin:0 8px}
       <div class="case-content">
         <div class="case-label">MISSING PEOPLE · SAMPLE</div>
         <h3>A Missing Family Member</h3>
-        <p>A demonstration of how families could publish a missing-person report.</p>
-        <button onclick="demoMessage()">View Example</button>
+        <p>Example of a missing-person report.</p>
       </div>
     </div>
 
@@ -284,8 +524,7 @@ footer a{color:#a9c9e9;margin:0 8px}
       <div class="case-content">
         <div class="case-label">MISSING ANIMALS · SAMPLE</div>
         <h3>A Lost Pet</h3>
-        <p>A demonstration of how owners could ask the community for help.</p>
-        <button onclick="demoMessage()">View Example</button>
+        <p>Example of a missing-animal report.</p>
       </div>
     </div>
 
@@ -294,57 +533,192 @@ footer a{color:#a9c9e9;margin:0 8px}
       <div class="case-content">
         <div class="case-label">LOST & FOUND · SAMPLE</div>
         <h3>A Lost Personal Item</h3>
-        <p>A demonstration of a lost belongings report.</p>
-        <button onclick="demoMessage()">View Example</button>
-      </div>
-    </div>
-
-    <div class="case" data-category="public">
-      <div class="demo-image">⚖️</div>
-      <div class="case-content">
-        <div class="case-label">PUBLIC ACCOUNTABILITY · SAMPLE</div>
-        <h3>A Public Interest Concern</h3>
-        <p>A demonstration of a responsibly documented public-interest report.</p>
-        <button onclick="demoMessage()">View Example</button>
+        <p>Example of a lost belongings report.</p>
       </div>
     </div>
 
   </div>
-  <p class="notice">These are fictional demonstration cases, not actual reports.</p>
+
+  <p class="notice">
+    These are fictional demonstration stories, not actual missing-person cases.
+  </p>
+</section>
+
+<section class="section" id="network">
+  <div class="network">
+    <div class="emoji">🌍</div>
+    <h2>Human Rights & Missing Persons Network</h2>
+
+    <p>
+      A dedicated space to bring attention to disappearances,
+      human trafficking, human rights violations and other
+      humanitarian concerns.
+    </p>
+
+    <p>
+      Submissions will require careful review, verification
+      and privacy protection before publication.
+    </p>
+
+    <a href="#report" class="primary">Submit a Concern</a>
+  </div>
+</section>
+
+<section class="section" id="community">
+  <div class="network">
+    <div class="emoji">🤝</div>
+    <h2>Global Community</h2>
+
+    <p>
+      A community where people can share information,
+      support one another and help bring attention to
+      important humanitarian stories.
+    </p>
+
+    <p>
+      Our vision: People helping people, across borders.
+    </p>
+  </div>
 </section>
 
 <section class="section">
   <div class="section-title">
     <h2>How FIND IT Works</h2>
-    <p>One community. One purpose. Helping people find what matters.</p>
+    <p>One community. One purpose. Helping humanity.</p>
   </div>
 
   <div class="how">
-    <div>
+    <div class="how-card">
       <div class="emoji">📝</div>
       <h3>1. Report</h3>
       <p>Submit information about a missing person, animal or lost item.</p>
     </div>
-    <div>
+
+    <div class="how-card">
       <div class="emoji">🔐</div>
       <h3>2. Verify</h3>
-      <p>Reports are reviewed to protect people and prevent misuse.</p>
+      <p>Reports require review to protect people and prevent misuse.</p>
     </div>
-    <div>
+
+    <div class="how-card">
       <div class="emoji">❤️</div>
       <h3>3. Help</h3>
-      <p>Share verified information and help reunite people with what matters.</p>
+      <p>Share verified information and help those in need.</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="report">
-  <div class="cta">
-    <h2>Someone Is Waiting.</h2>
-    <p>Your information could make a difference in someone's life.</p>
-    <a class="primary" href="mailto:contact@findit.org">
-      Contact FIND IT
-    </a>
+  <div class="section-title">
+    <h2>Submit a Report</h2>
+    <p>Help us connect missing stories with the world.</p>
+  </div>
+
+  <div class="report-box">
+
+    <form id="reportForm">
+
+      <label for="category">Report Category *</label>
+      <select id="category" required>
+        <option value="">Select category</option>
+        <option>Missing Person</option>
+        <option>Missing Animal</option>
+        <option>Lost Item</option>
+        <option>Found Item</option>
+        <option>Human Rights Concern</option>
+        <option>Human Trafficking Concern</option>
+        <option>Other Humanitarian Concern</option>
+      </select>
+
+      <label for="reportTitle">Report Title *</label>
+      <input
+        id="reportTitle"
+        type="text"
+        maxlength="120"
+        placeholder="Enter report title"
+        required
+      >
+
+      <label for="location">Location *</label>
+      <input
+        id="location"
+        type="text"
+        maxlength="150"
+        placeholder="City, Region and Country"
+        required
+      >
+
+      <label for="description">Description *</label>
+      <textarea
+        id="description"
+        rows="5"
+        maxlength="3000"
+        placeholder="Describe the situation..."
+        required
+      ></textarea>
+
+      <label for="reportPhoto">Photograph or PDF Document</label>
+      <input
+        type="file"
+        id="reportPhoto"
+        accept="image/jpeg,image/png,image/webp,application/pdf"
+      >
+
+      <p class="privacy-note">
+        Supported formats: JPG, PNG, WEBP and PDF. Maximum file size: 10 MB.
+      </p>
+
+      <div id="filePreview">
+        No file selected.
+      </div>
+
+      <label for="reporterName">Reporter's Name *</label>
+      <input
+        id="reporterName"
+        type="text"
+        maxlength="100"
+        placeholder="Enter your name"
+        required
+      >
+
+      <label for="contactPhone">Contact Phone Number *</label>
+      <input
+        id="contactPhone"
+        type="tel"
+        maxlength="25"
+        placeholder="Enter your phone number"
+        required
+      >
+
+      <label for="contactEmail">Contact Email *</label>
+      <input
+        id="contactEmail"
+        type="email"
+        maxlength="150"
+        placeholder="Enter your email address"
+        required
+      >
+
+      <p class="privacy-note">
+        Your name, phone number and email are intended for private
+        administrative contact. They must not be published with
+        public reports.
+      </p>
+
+      <label>
+        <input
+          type="checkbox"
+          id="consent"
+          required
+          style="width:auto; margin-right:8px;"
+        >
+        I confirm that the information I provide is accurate
+        to the best of my knowledge.
+      </label>
+
+      <button type="submit">Submit Report</button>
+
+    </form>
   </div>
 </section>
 
@@ -352,39 +726,144 @@ footer a{color:#a9c9e9;margin:0 8px}
   <h2><strong>FIND IT</strong></h2>
   <p>A Voice for Humanity</p>
   <p>Every Missing Story Deserves to Be Found.</p>
-  <p>
+
+  <p style="margin-top:15px;">
+    <a href="#home">Home</a>
     <a href="#categories">Explore</a>
-    <a href="#cases">Cases</a>
-    <a href="#report">Contact</a>
+    <a href="#network">Human Rights</a>
+    <a href="#report">Report</a>
   </p>
-  <p>© 2026 FIND IT. All rights reserved.</p>
+
+  <p style="margin-top:20px;">
+    © 2026 FIND IT. All rights reserved.
+  </p>
 </footer>
 
 <script>
-function filterCases(category){
-  const cases=document.querySelectorAll('.case');
-  document.getElementById('searchInput').value='';
-  cases.forEach(item=>{
-    item.style.display=
-      item.dataset.category===category?'block':'none';
+const upload = document.getElementById("reportPhoto");
+const preview = document.getElementById("filePreview");
+
+let previewURL = null;
+
+upload.addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  if (previewURL) {
+    URL.revokeObjectURL(previewURL);
+    previewURL = null;
+  }
+
+  preview.replaceChildren();
+
+  if (!file) {
+    preview.textContent = "No file selected.";
+    return;
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "application/pdf"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    preview.textContent = "Unsupported file type.";
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    preview.textContent = "File too large. Maximum size is 10 MB.";
+    this.value = "";
+    return;
+  }
+
+  previewURL = URL.createObjectURL(file);
+
+  if (file.type.startsWith("image/")) {
+
+    const img = document.createElement("img");
+    img.src = previewURL;
+    img.alt = "Selected report photograph";
+
+    preview.appendChild(img);
+
+  } else {
+
+    const title = document.createElement("p");
+    title.textContent = "Selected PDF: " + file.name;
+
+    const link = document.createElement("a");
+    link.href = previewURL;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open PDF preview";
+    link.style.display = "block";
+    link.style.marginTop = "10px";
+    link.style.color = "#55c8ff";
+
+    preview.appendChild(title);
+    preview.appendChild(link);
+  }
+});
+
+function goToReport(category) {
+  document.getElementById("category").value = category;
+  document.getElementById("report").scrollIntoView({
+    behavior: "smooth"
   });
-  document.getElementById('cases').scrollIntoView({behavior:'smooth'});
 }
 
-function searchCases(){
-  const query=document.getElementById('searchInput')
+function searchCases() {
+
+  const query = document.getElementById("searchInput")
     .value.toLowerCase().trim();
-  document.querySelectorAll('.case').forEach(item=>{
-    item.style.display=
-      item.innerText.toLowerCase().includes(query)?'block':'none';
+
+  const cases = document.querySelectorAll(".case");
+  let found = 0;
+
+  cases.forEach(item => {
+
+    const matches = item.innerText.toLowerCase().includes(query);
+
+    item.style.display = matches ? "block" : "none";
+
+    if (matches) found++;
   });
-  document.getElementById('cases').scrollIntoView({behavior:'smooth'});
+
+  if (found === 0) {
+    alert("No matching demonstration stories found. Real case search will be added later.");
+  }
+
+  document.getElementById("cases").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-function demoMessage(){
-  alert('This is a fictional demonstration case. Real case details will be available after the reporting and verification system is built.');
-}
+document.getElementById("searchInput").addEventListener(
+  "keydown",
+  function(event) {
+    if (event.key === "Enter") {
+      searchCases();
+    }
+  }
+);
+
+document.getElementById("reportForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    alert(
+      "Thank you for preparing your report. This is a demonstration form. Your information and files have NOT been sent or saved. Secure submission and admin review will be connected in a future development step."
+    );
+  }
+);
 </script>
 
 </body>
-</html>
+                                 </html>
+                                 
